@@ -37,6 +37,7 @@ hl.env("XDG_SESSION_TYPE", "wayland")
 
 hl.env("XDG_CURRENT_DESKTOP", "Hyprland")
 hl.env("XDG_SESSION_DESKTOP", "Hyprland")
+hl.env("AQ_DRM_DEVICES", "/dev/dri/card1:/dev/dri/card0")
 
 -- Other envs
 -- env = AQ_DRM_DEVICES,/dev/dri/card1:/dev/dri/card0
@@ -128,7 +129,7 @@ hl.config({
         nvidia_anti_flicker = true,
     },
     xwayland = {
-        force_zero_scaling = true,
+        -- force_zero_scaling = true,
         use_nearest_neighbor = false,
     },
     debug = {

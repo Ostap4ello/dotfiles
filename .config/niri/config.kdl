@@ -83,11 +83,11 @@ input {
 // Find more information on the wiki:
 // https://github.com/YaLTeR/niri/wiki/Configuration:-Outputs
 // Remember to uncomment the node by removing "/-"!
-/-output "eDP-2" {
-    mode "2560x1600@239.998993"
-    position x=2560 y=0
-    variable-refresh-rate
-}
+// /-output "eDP-2" {
+//     mode "2560x1600@239.998993"
+//     position x=2560 y=0
+//     variable-refresh-rate
+// }
 // Settings that influence how windows are positioned and sized.
 // Find more information on the wiki:
 // https://github.com/YaLTeR/niri/wiki/Configuration:-Layout
@@ -256,19 +256,23 @@ window-rule {
     match app-id=r#"com.danklinux.dms$"#
     open-floating true
 }
+window-rule {
+    default-column-width { proportion 0.7; }
+    default-window-height { proportion 1.0; }
+}
 debug {
     honor-xdg-activation-with-invalid-serial
 }
 
-// Override to disable super+tab
-recent-windows {
-    binds {
-        Alt+Tab         { next-window scope="output"; }
-        Alt+Shift+Tab   { previous-window scope="output"; }
-        Alt+grave       { next-window filter="app-id"; }
-        Alt+Shift+grave { previous-window filter="app-id"; }
-    }
-}
+// workspaces
+workspace "1st"
+workspace "2nd"
+workspace "3rd"
+workspace "4th"
+workspace "5th"
+workspace "6th"
+workspace "7th"
+
 
 // Include dms files
 include "dms/colors.kdl"
