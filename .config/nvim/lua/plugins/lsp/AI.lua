@@ -76,6 +76,7 @@ vim.api.nvim_create_user_command("AISetup", function(opts)
 end, {
     desc = "Setup AI tools. Usage: :AISetup [copilot|avante|copilot_cli|opencode]. No arg = all but opencode.",
     nargs = "?",
+---@diagnostic disable-next-line: unused-local
     complete = function(ArgLead, CmdLine, CursorPos)
         local matches = {}
         for _, v in ipairs(ai_tools) do
@@ -228,7 +229,6 @@ return {
                 callback = stop_all_opencode_jobs,
             })
 
-            ---@type opencode.Opts
             vim.g.opencode_opts = {
                 -- Your configuration, if any; goto definition on the type or field for details
             }
