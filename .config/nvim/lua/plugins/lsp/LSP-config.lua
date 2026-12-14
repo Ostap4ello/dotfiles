@@ -1,3 +1,104 @@
+local servers = {
+    lua_ls = {
+        root_dir = vim.fn.getcwd(),
+        cmd = { "lua-language-server", "--force-accept-workspace" }, -- Your custom cmd
+        settings = {
+            Lua = {
+                diagnostics = {
+                    globals = {
+                        "vim", -- for nvim settings
+                        "hl", -- for hypr settings
+                    },
+                },
+                runtime = {
+                    version = "LuaJIT",
+                },
+                workspace = {
+                    checkThirdParty = false,
+                },
+                telemetry = {
+                    enable = false, -- Recommended to disable for privacy
+                },
+            },
+        },
+    },
+    jdtls = {
+        root_dir = vim.fs.root(0, {
+            { "mvnw", "gradlew", "settings.gradle", "settings.gradle.kts" },
+            { "build.xml", "pom.xml", "build.gradle", "build.gradle.kts" },
+            ".git",
+        }),
+        settings = {
+            java = {
+                configuration = {
+                    runtimes = {
+                        { name = "JavaSE-17", path = "/usr/lib/jvm/java-17-openjdk/" },
+                        { name = "JavaSE-21", path = "/usr/lib/jvm/java-21-openjdk/" },
+                        { name = "JavaSE-25", path = "/usr/lib/jvm/java-25-openjdk/" },
+                    },
+                },
+            },
+        },
+    },
+    -- ltex_plus = {},
+    texlab = {
+        -- cmd = { "texlab" },
+        -- filetypes = { "tex", "plaintex", "bib" },
+        -- root_markers = { ".git", ".latexmkrc", "latexmkrc", ".texlabroot", "texlabroot", "Tectonic.toml" },
+        settings = {
+            texlab = {
+                rootDirectory = nil,
+                build = {
+                    executable = "latexmk",
+                    args = {
+                        "-pdf",
+                        "-interaction=nonstopmode",
+                        "-synctex=1",
+                        "-output-directory=.build",
+                        "%f",
+                    },
+                    onSave = false,
+                    forwardSearchAfter = false,
+                },
+                forwardSearch = {
+                    executable = nil,
+                    args = {},
+                },
+                chktex = {
+                    onOpenAndSave = true,
+                    onEdit = true,
+                },
+                diagnosticsDelay = 300,
+                latexFormatter = "latexindent",
+                latexindent = {
+                    ["local"] = nil, -- local is a reserved keyword
+                    modifyLineBreaks = false,
+                },
+                bibtexFormatter = "texlab",
+                formatterLineLength = 80,
+            },
+        },
+    },
+    ["bash-language-server"] = {},
+    clangd = {
+        root_dir = vim.fn.getcwd(),
+        cmd = { "clangd", "--header-insertion=never" },
+    },
+    pyright = {},
+    harper_ls = { enabled = false },
+}
+local misc = {
+    "asmfmt",
+    "black",
+    "stylua",
+    "beautysh",
+    "shfmt",
+    "jq",
+    "flake8",
+    "clang-format",
+    "prettier",
+}
+
 return {
     { "mfussenegger/nvim-jdtls", dependencies = { "hrsh7th/nvim-cmp" } },
     {
@@ -34,110 +135,8 @@ return {
             local capabilities = vim.lsp.protocol.make_client_capabilities() -- Initialize with the capabilities that the NVIM is able to do
             capabilities = vim.tbl_deep_extend("force", capabilities, require("cmp_nvim_lsp").default_capabilities())
 
-            local servers = {
-                lua_ls = {
-                    root_dir = vim.fn.getcwd(),
-                    cmd = { "lua-language-server", "--force-accept-workspace" }, -- Your custom cmd
-                    settings = {
-                        Lua = {
-                            diagnostics = {
-                                globals = {
-                                    "vim", -- for nvim settings
-                                    "hl", -- for hypr settings
-                                },
-                            },
-                            runtime = {
-                                version = "LuaJIT",
-                            },
-                            workspace = {
-                                checkThirdParty = false,
-                            },
-                            telemetry = {
-                                enable = false, -- Recommended to disable for privacy
-                            },
-                        },
-                    },
-                },
-                jdtls = {
-                    root_dir = vim.fs.root(
-                        0,
-                        {
-                            { "mvnw", "gradlew", "settings.gradle", "settings.gradle.kts" },
-                            { "build.xml", "pom.xml", "build.gradle", "build.gradle.kts" },
-                            ".git",
-                        }
-                    ),
-                    settings = {
-                        java = {
-                            configuration = {
-                                runtimes = {
-                                    { name = "JavaSE-17", path = "/usr/lib/jvm/java-17-openjdk/" },
-                                    { name = "JavaSE-21", path = "/usr/lib/jvm/java-21-openjdk/" },
-                                    { name = "JavaSE-25", path = "/usr/lib/jvm/java-25-openjdk/" },
-                                },
-                            },
-                        },
-                    },
-                },
-                -- ltex_plus = {},
-                texlab = {
-                    -- cmd = { "texlab" },
-                    -- filetypes = { "tex", "plaintex", "bib" },
-                    -- root_markers = { ".git", ".latexmkrc", "latexmkrc", ".texlabroot", "texlabroot", "Tectonic.toml" },
-                    settings = {
-                        texlab = {
-                            rootDirectory = nil,
-                            build = {
-                                executable = "latexmk",
-                                args = {
-                                    "-pdf",
-                                    "-interaction=nonstopmode",
-                                    "-synctex=1",
-                                    "-output-directory=.build",
-                                    "%f",
-                                },
-                                onSave = false,
-                                forwardSearchAfter = false,
-                            },
-                            forwardSearch = {
-                                executable = nil,
-                                args = {},
-                            },
-                            chktex = {
-                                onOpenAndSave = true,
-                                onEdit = true,
-                            },
-                            diagnosticsDelay = 300,
-                            latexFormatter = "latexindent",
-                            latexindent = {
-                                ["local"] = nil, -- local is a reserved keyword
-                                modifyLineBreaks = false,
-                            },
-                            bibtexFormatter = "texlab",
-                            formatterLineLength = 80,
-                        },
-                    },
-                },
-
-                ["bash-language-server"] = {},
-
-                clangd = {
-                    root_dir = vim.fn.getcwd(),
-                    cmd = { "clangd", "--header-insertion=never" },
-                },
-                pyright = {},
-            }
-            local misc = {
-                "asmfmt",
-                "black",
-                "stylua",
-                "beautysh",
-                "shfmt",
-                "jq",
-                "flake8",
-                "clang-format",
-                "prettier",
-            }
+            -- local servers = {...}
+            -- local misc = {...}
 
             local ensure_installed = vim.tbl_keys(servers or {})
             ensure_installed = vim.list_extend(ensure_installed, misc)
@@ -145,6 +144,7 @@ return {
             require("mason-tool-installer").setup({ ensure_installed = ensure_installed })
 
             require("mason-lspconfig").setup({
+                automatic_enable = false,
                 handlers = {
                     function(server_name, default_lsp_config)
                         local server_opts = servers[server_name] or {}
@@ -163,7 +163,9 @@ return {
 
             for name, setting in pairs(servers) do
                 vim.lsp.config(name, setting)
-                vim.lsp.enable(name)
+                if setting.enabled ~= false then
+                    vim.lsp.enable(name)
+                end
             end
 
             -- Keymaps for LSP
