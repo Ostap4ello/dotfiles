@@ -91,8 +91,8 @@ return {
     {
         "zbirenbaum/copilot-cmp",
         dependencies = {
-            -- "zbirenbaum/copilot.lua", -- more efficient alternative written in lua
-            "github/copilot.vim",
+            "zbirenbaum/copilot.lua", -- more efficient alternative written in lua
+            -- "github/copilot.vim",
         },
         lazy = true,
         config = function() end,
